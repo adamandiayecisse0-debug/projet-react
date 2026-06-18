@@ -1,0 +1,61 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'DM Sans', sans-serif; background-color: #faf8f3; color: #1a1a1a; }
+  h1, h2, h3, h4 { font-family: 'Playfair Display', serif; }
+}
+
+@layer components {
+  .btn-primary {
+    @apply bg-primary text-white font-medium px-7 py-3 rounded-lg transition-all duration-200
+           hover:bg-primary-light hover:-translate-y-px cursor-pointer border-none;
+    font-family: 'DM Sans', sans-serif;
+  }
+  .btn-accent {
+    @apply font-semibold px-7 py-3 rounded-lg transition-all duration-200 cursor-pointer border-none;
+    background-color: #d4a853; color: #1a3a2a; font-family: 'DM Sans', sans-serif;
+  }
+  .btn-accent:hover { background-color: #f0c87a; }
+
+  .card {
+    @apply bg-white rounded-2xl p-6;
+    border: 1px solid #e0d9c8;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+  }
+
+  .form-input {
+    @apply w-full px-4 py-3 rounded-lg text-sm outline-none transition-all duration-200 bg-white;
+    border: 1.5px solid #e0d9c8; color: #1a1a1a; font-family: 'DM Sans', sans-serif;
+  }
+  .form-input:focus  { border-color: #2d6a4f; }
+  .form-input::placeholder { color: #9ca3af; }
+  .form-input.error  { border-color: #c62828; }
+
+  .badge { @apply inline-block px-3 py-1 rounded-full text-xs font-medium; }
+  .badge-green  { @apply bg-green-100  text-green-800; }
+  .badge-amber  { @apply bg-yellow-100 text-yellow-800; }
+  .badge-red    { @apply bg-red-100    text-red-800; }
+  .badge-blue   { @apply bg-blue-100   text-blue-800; }
+  .badge-purple { @apply bg-purple-100 text-purple-800; }
+
+  .sidebar-link {
+    @apply flex items-center gap-3 px-6 py-3 text-sm cursor-pointer transition-all duration-200;
+    color: rgba(255,255,255,0.7); border-left: 3px solid transparent;
+  }
+  .sidebar-link:hover { color: white; background: rgba(255,255,255,0.08); }
+  .sidebar-link.active { color: white; background: rgba(255,255,255,0.12); border-left-color: #d4a853; }
+
+  .stat-card { @apply bg-white rounded-2xl p-5; border: 1px solid #e0d9c8; }
+
+  .data-table { @apply w-full border-collapse; }
+  .data-table th {
+    @apply px-4 py-3 text-left text-xs font-medium uppercase tracking-wider;
+    background: #f5f3ee; border-bottom: 1px solid #e0d9c8; color: #5a5a5a;
+  }
+  .data-table td { @apply px-4 py-3.5 text-sm; border-bottom: 1px solid #f0ede4; }
+  .data-table tr:last-child td { border-bottom: none; }
+  .data-table tr:hover td { background: #faf8f3; }
+}
